@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Histórico de Movimentos - Armazém</title>
+    <style>
+        body { font-family: Arial, sans-serif; background-color: #f4f6f9; margin: 0; padding: 20px; }
+        .container { max-width: 1050px; margin: auto; background: white; padding: 20px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        h2 { color: #333; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; border: 1px solid #ddd; text-align: left; }
+        th { background-color: #007bff; color: white; }
+        .btn { display: inline-block; padding: 8px 12px; background-color: #28a745; color: white; text-decoration: none; border-radius: 4px; margin-bottom: 15px; margin-right: 6px; }
+        .btn-secondary { background-color: #6c757d; }
+        .entrada { color: #1e7e34; font-weight: bold; }
+        .saida { color: #c82333; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Histórico de Movimentos de Stock</h2>
+        <p>Sessão iniciada como: <strong>{{ session['username'] }}</strong> ({{ session['perfil'] }})</p>
+
+        <a href="/stock/movimento" class="btn">+ Novo Movimento</a>
+        <a href="/produtos" class="btn btn-secondary">Ver Produtos</a>
+        {% if perfil == 'gestor' %}
+            <a href="/gestor" class="btn btn-secondary">Painel Gestor</a>
+        {% else %}
+            <a href="/operador" class="btn btn-secondary">Painel Operador</a>
+        {% endif %}
+        <a href="/logout" class="btn" style="background-color: #dc3545;">Terminar Sessão</a>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Data / Hora</th>
+                    <th>SKU</th>
+                    <th>Produto</th>
+                    <th>Tipo</th>
+                    <th>Quantidade</th>
+                    <th>Stock Anterior</th>
+                    <th>Stock Novo</th>
+                    <th>Utilizador</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for m in movimentos %}
+                <tr>
+                    <td>{{ m[0] }}</td>
+                    <td>{{ m[1] }}</td>
+                    <td>{{ m[2] }}</td>
+                    <td>{{ m[3] }}</td>
+                    <td class="{{ 'entrada' if m[4] == 'ENTRADA' else 'saida' }}">{{ m[4] }}</td>
+                    <td>{{ m[5] }}</td>
+                    <td>{{ m[6] }}</td>
+                    <td>{{ m[7] }}</td>
+                    <td>{{ m[8] }}</td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="9" style="text-align: center;">Ainda não existem movimentos registados.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</body>
+</html>

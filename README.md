@@ -1,68 +1,69 @@
-<<<<<<< HEAD
-# Sistema de Gestão de Stock de Armazém (StockFlow)
+# Sistema de Gestão de Stock e Rastreabilidade de Armazém
 
-Aplicação de consola em Python, com base de dados SQLite, para o controlo de inventário de um armazém.
-**Estado:** Em desenvolvimento.
+Aplicação web em **Python** e **Flask**, com base de dados **SQLite**, para o controlo de produtos, movimentos de stock e rastreabilidade de armazém.  
+**Estado:** Funcional e testado.
 
 ## Resumo
-Projeto da formação de Programação e Algoritmia que aplica a programação orientada a objetos em Python. Permite gerir produtos, registar entradas e saídas de stock e receber avisos quando um produto está a ficar sem stock.
+Permite autenticar utilizadores com diferentes perfis, consultar e registar produtos, registar movimentos de `ENTRADA` e `SAIDA` de stock e consultar o histórico de movimentações.
 
 ## Highlights
-* Registo de entradas e saídas de stock, com o utilizador, a data e hora e o motivo.
-* Validação dos dados: o stock nunca fica negativo.
-* Aviso de stock mínimo para prevenir ruturas.
-* Dois perfis de utilizador: Operador e Gestor.
-* Configurações sensíveis fora do código (ficheiro `.env`) e palavras-passe guardadas com hash.
-
-## Pré-visualização da Aplicação
-*(Por acrescentar: captura de ecrã da consola)*
+- Autenticação de utilizadores com palavra-passe em hash SHA-256 e verificação de conta ativa.
+- Dois perfis de acesso: **Gestor** e **Operador**, com controlo de rotas e permissões.
+- Listagem e registo de novos produtos com validação de SKU, nome, valores não negativos e existência de categoria.
+- Registo de movimentos de stock (`ENTRADA` e `SAIDA`) com validação de quantidades, bloqueio de stock negativo e gravação de `stock_anterior`, `stock_novo` e `utilizador_id`.
+- Consulta do histórico de movimentos de stock.
 
 ## Overview
-Em armazéns pequenos, o controlo de stock sem validação de movimentos fica sujeito a erros de contagem, a quantidades negativas e a ruturas que só se descobrem quando o produto já falta. Esta aplicação centraliza esse controlo num único programa.
+A aplicação centraliza o registo de produtos e o controlo das alterações de stock numa interface web com Flask e persistência em SQLite.
+- **Operador (`operador1`):** acede à listagem de produtos (`/produtos`) e ao registo de novos produtos (`/produtos/novo`), ficando bloqueado nas rotas de movimento e histórico de stock.
+- **Gestor (`admin`):** tem acesso à gestão de produtos, ao registo de movimentos de stock (`/stock/movimento`) e ao histórico completo (`/stock/historico`).
+- **Regras de stock:** saídas superiores ao stock disponível são recusadas, quantidades devem ser números inteiros positivos e cada movimento atualiza o stock do produto e fica registado no histórico.
 
-Cada entrada ou saída é registada no momento e atualiza o stock do produto na mesma transação da base de dados, por isso o movimento e o stock nunca ficam desencontrados. Uma saída que deixasse o stock negativo é recusada, e quando um produto fica igual ou abaixo do stock mínimo a aplicação avisa o utilizador.
-
-### Utilizadores
-* **Operador:** Trabalha com as entradas e saídas de stock.
-* **Gestor:** Supervisiona o stock e gere o catálogo.
-
-**Fora do âmbito:** Contabilidade (não processa faturas), vendas (não há vendas diretas ao cliente final) e recursos humanos (não controla horários nem salários).
+**Fora do âmbito:** Contabilidade e faturação, vendas diretas ao cliente final e gestão de recursos humanos.
 
 ## Arquitetura
-O sistema está organizado em três camadas:
+O sistema está organizado em camadas:
 
 | Camada | Função |
 | :--- | :--- |
-| **Apresentação** | Menus de consola para o Operador e para o Gestor |
-| **Lógica** | Validação de stock e regras de movimentos, em Python |
-| **Dados** | Base de dados SQLite (`utilizadores`, `categorias`, `produtos` e `movimentos`) |
+| **Apresentação** | Templates HTML renderizados pelo Flask (`templates/`) e interface (`UI/`) |
+| **Rotas e Sessão** | Controlo de pedidos HTTP, autenticação e permissões por perfil em `app.py` |
+| **Regras de Negócio** | Validação de produtos e movimentos de stock em `services/stock.py` |
+| **Dados e Domínio** | Consultas e persistência em SQLite (`database/`), entidades (`models/`) e repositórios (`repositorio/`) |
 
-**Modelo de dados:** `Utilizador`, `Categoria`, `Produto` e `Movimento`. Uma `Categoria` tem vários `Produtos`, um `Produto` tem vários `Movimentos` e um `Utilizador` regista vários `Movimentos`. O esquema completo está em `db/schema.sql`.
+**Modelo de dados:** entidades para utilizadores, categorias, produtos e movimentos de stock, ligadas por chaves estrangeiras na base de dados SQLite.
 
 ## Tecnologias
 | Área | Tecnologia |
 | :--- | :--- |
-| **Backend** | Python 3 |
-| **Frontend** | Menus de consola |
-| **Dados e infraestrutura** | SQLite (módulo `sqlite3`), `python-dotenv`, Git e GitHub |
+| **Backend Web** | Python 3, Flask |
+| **Frontend** | HTML5, CSS |
+| **Testes** | `unittest` (`tests/test_stock.py`) |
+| **Dados e Ferramentas** | SQLite (`sqlite3`), ambiente virtual `venv`, Git e GitHub |
 
-## Estrutura do Projeto
-(em desenvolvimento)
+## Como Executar
+
+1. Abrir o terminal na pasta do projeto:
+   ```powershell
+   cd "C:\Users\Nuki\Desktop\Projeto Final"
+
+## Estrutura
 Projeto Final/
 ├── database/
-│   └── database.py
 ├── docs/
 ├── models/
-│   └── entidades.py
 ├── repositorio/
 ├── services/
 │   └── stock.py
+├── templates/
+│   ├── login.html
+│   ├── produtos.html
+│   ├── registar_produtos.html
+│   ├── movimento_stock.html
+│   └── historico_stock.html
+├── tests/
+│   └── test_stock.py
 ├── UI/
-│   └── menus.py
-├── config.py
-├── README.md
-└── schema.sql
-=======
-# 5425
-Projeto final
->>>>>>> cf2507cbcd7f5c51667bf0a8aed9f5622bc18d4a
+├── venv/
+├── app.py
+└── README.md

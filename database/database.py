@@ -7,6 +7,7 @@ from config import DB_PATH
 import sqlite3
 import hashlib
 
+
 def criar_base_de_dados():
     conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
@@ -42,6 +43,22 @@ def criar_base_de_dados():
             password_hash TEXT NOT NULL,
             perfil TEXT NOT NULL,
             ativo INTEGER NOT NULL DEFAULT 1
+        )
+    """)
+
+    # 4. Tabela de Movimentos de Stock
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS movimento_stock (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            produto_id INTEGER NOT NULL,
+            tipo TEXT NOT NULL CHECK (tipo IN ('ENTRADA', 'SAIDA')),
+            quantidade INTEGER NOT NULL CHECK (quantidade > 0),
+            stock_anterior INTEGER NOT NULL,
+            stock_novo INTEGER NOT NULL,
+            utilizador_id INTEGER,
+            data_movimento TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (produto_id) REFERENCES produto(id),
+            FOREIGN KEY (utilizador_id) REFERENCES utilizador(id)
         )
     """)
     

@@ -18,11 +18,14 @@
     <div class="container">
         <h2>Inventário de Produtos</h2>
         <p>Sessão iniciada como: <strong>{{ session['username'] }}</strong> ({{ session['perfil'] }})</p>
-        
+
         {% if perfil == 'gestor' %}
             <a href="/produtos/novo" class="btn">+ Registar Novo Produto</a>
+            <a href="/stock/movimento" class="btn">+ Movimento de Stock</a>
+            <a href="/stock/historico" class="btn btn-secondary">Histórico de Stock</a>
             <a href="/gestor" class="btn btn-secondary">Voltar ao Painel</a>
         {% else %}
+            <a href="/produtos/novo" class="btn">+ Registar Novo Produto</a>
             <a href="/operador" class="btn btn-secondary">Voltar ao Painel</a>
         {% endif %}
         <a href="/logout" class="btn" style="background-color: #dc3545;">Terminar Sessão</a>
@@ -31,11 +34,10 @@
             <thead>
                 <tr>
                     <th>ID</th>
+                    <th>SKU</th>
                     <th>Nome</th>
-                    <th>Descrição</th>
-                    <th>Quantidade</th>
                     <th>Preço (€)</th>
-                    <th>Categoria</th>
+                    <th>Stock Atual</th>
                 </tr>
             </thead>
             <tbody>
@@ -46,11 +48,10 @@
                     <td>{{ p[2] }}</td>
                     <td>{{ p[3] }}</td>
                     <td>{{ p[4] }}</td>
-                    <td>{{ p[5] }}</td>
                 </tr>
                 {% else %}
                 <tr>
-                    <td colspan="6" style="text-align: center;">Nenhum produto registado no armazém.</td>
+                    <td colspan="5" style="text-align: center;">Nenhum produto registado no armazém.</td>
                 </tr>
                 {% endfor %}
             </tbody>

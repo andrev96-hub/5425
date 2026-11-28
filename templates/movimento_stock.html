@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Movimento de Stock</title>
+</head>
+<body>
+    <h1>Registar Movimento de Stock</h1>
+
+    {% if erro %}
+        <p style="color: red;">{{ erro }}</p>
+    {% endif %}
+
+    <form method="POST">
+        <div>
+            <label for="produto_id">Produto:</label>
+            <select id="produto_id" name="produto_id" required>
+                {% for p in produtos %}
+                    <option value="{{ p[0] }}">{{ p[1] }} - {{ p[2] }} (Stock atual: {{ p[4] }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <br>
+        <div>
+            <label for="tipo">Tipo de Movimento:</label>
+            <select id="tipo" name="tipo" required>
+                <option value="ENTRADA">ENTRADA</option>
+                <option value="SAIDA">SAIDA</option>
+            </select>
+        </div>
+        <br>
+        <div>
+            <label for="quantidade">Quantidade:</label>
+            <input type="number" id="quantidade" name="quantidade" min="1" required>
+        </div>
+        <br>
+        <button type="submit">Guardar Movimento</button>
+    </form>
+
+    <br>
+    <a href="{{ url_for('ver_produtos') }}">Voltar aos Produtos</a>
+</body>
+</html>
